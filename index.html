@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 山陰米子・五天四夜生日旅行旅遊書</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c6460;
+      --primary: #1d4e6b;       /* 日本海深藍 */
+      --primary-light: #e8f1f6;
+      --accent: #b83b2b;        /* 出雲鳥居朱紅 */
+      --accent-light: #fdf0ee;
+      --sand: #c59b5f;          /* 鳥取砂金 */
+      --sand-light: #faf4ea;
+      --pine: #2d6a4f;          /* 松江松綠 */
+      --pine-light: #eaf4ef;
+      --border: #e2ddd3;
+      --shadow: 0 4px 18px rgba(31, 36, 33, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15px;
+      padding-bottom: 60px;
+    }
+
+    /* Top Sticky Utility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-red { background: var(--accent-light); color: var(--accent); border: 1px solid rgba(184,59,43,0.25); }
+    .badge-blue { background: var(--primary-light); color: var(--primary); border: 1px solid rgba(29,78,107,0.25); }
+    .badge-sand { background: var(--sand-light); color: #8c6527; border: 1px solid rgba(197,155,95,0.35); }
+    .badge-green { background: var(--pine-light); color: var(--pine); border: 1px solid rgba(45,106,79,0.25); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-active:hover {
+      background: #9e3123;
+      color: #fff;
+      border-color: #9e3123;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #153b52;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: linear-gradient(135deg, #163b52 0%, #1d4e6b 55%, #2b647e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 34px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(22, 59, 82, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .hero::after {
+      content: "山陰・米子";
+      position: absolute;
+      right: 20px;
+      bottom: -14px;
+      font-size: 86px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.06);
+      letter-spacing: 6px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2px;
+    }
+
+    .hero-stat-val {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(29, 78, 107, 0.2);
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Alert / Stop-loss boxes */
+    .alert {
+      border-radius: 11px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .alert-red {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      color: #6b1d14;
+    }
+
+    .alert-sand {
+      background: var(--sand-light);
+      border-left: 4px solid var(--sand);
+      color: #5c4014;
+    }
+
+    .alert-blue {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      color: #13354a;
+    }
+
+    .alert-green {
+      background: var(--pine-light);
+      border-left: 4px solid var(--pine);
+      color: #194230;
+    }
+
+    /* Flight Boarding Pass Style */
+    .boarding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ticket {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+
+    .ticket-top {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ticket-top.return-leg {
+      background: #2f5e4e;
+    }
+
+    .ticket-body {
+      padding: 16px;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .airport-code {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .airport-name {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flight-arrow {
+      text-align: center;
+      flex: 1;
+      padding: 0 10px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .ticket-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .meta-val {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3efe6;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Timeline */
+    .day-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid #d5cfc2;
+      margin-left: 8px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+    }
+
+    .tl-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -29px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .tl-dot.food { background: var(--sand); box-shadow: 0 0 0 2px var(--sand); }
+    .tl-dot.stop { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+    .tl-time {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .tl-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .tl-desc {
+      font-size: 14px;
+      color: #3a403d;
+    }
+
+    /* Interactive Checklists */
+    .check-list {
+      list-style: none;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fdfcf9;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .check-item:hover {
+      background: #f5f1e8;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pine);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Japanese Phrase Cards */
+    .jp-card {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .jp-card.diet-card {
+      border-color: var(--accent);
+      background: #fffafa;
+    }
+
+    .jp-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .jp-main {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .jp-romaji {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .jp-zh {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Sensitive Info Masking */
+    .masked-active .sensitive {
+      background: #2b302d;
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 6px;
+      user-select: none;
+      position: relative;
+    }
+
+    .masked-active .sensitive::after {
+      content: "••••••";
+      color: #fff;
+      font-size: 12px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: 1px;
+    }
+
+    .progress-bar-wrap {
+      background: #e9e4da;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      background: var(--pine);
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Print Styles: Expand everything cleanly into a printable A4 Travel Book */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 12.5px;
+        padding-bottom: 0;
+      }
+      .topbar, .nav-tabs, .day-selector, .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .section-panel, .day-content {
+        display: block !important;
+      }
+      .hero {
+        background: #1d4e6b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin-bottom: 16px;
+        padding: 22px;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        margin-bottom: 14px;
+        padding: 16px;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>📘 2027 山陰米子旅遊書</span>
+      <span class="badge-pill badge-blue">2027/01/04 – 01/08</span>
+      <span class="badge-pill badge-red">1/5 生日企劃</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge-pill badge-green">🛡️ 公開安全版（訂位代號已保護於私人雲端）</span>
+      <button id="expandAllBtn" class="btn" onclick="toggleShowAll()">
+        📑 展開全冊閱覽
+      </button>
+      <button class="btn btn-primary" onclick="window.print()">
+        🖨️ 列印 / 存成 PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Cover -->
+    <section class="hero">
+      <div class="hero-kicker">SAN'IN YONAGO BIRTHDAY TRAVEL BOOK ・ 五天四夜單人鐵道旅</div>
+      <h1>2027 冬・山陰米子五天四夜生日旅行手冊</h1>
+      <p class="hero-sub">
+        鬼太郎妖怪之境 × 出雲大社初詣生日祈福 × 國寶松江城＆柯南小鎮 × 鳥取砂丘與白兔傳說。<br>
+        四晚連住米子站前免搬行李・全程 JR 與路線巴士高效率串聯・嚴守每日紅線停損點。
+      </p>
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-label">旅遊日期</div>
+          <div class="hero-stat-val">2027/01/04 (一) – 01/08 (五)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">來回航班（台灣虎航）</div>
+          <div class="hero-stat-val">IT724 / IT725（已開票確認）</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">四晚連住基地</div>
+          <div class="hero-stat-val">東橫 INN 米子站前（步行 2 分）</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">核心交通票券</div>
+          <div class="hero-stat-val">JR 鳥取・松江周遊券 3 日券</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="mainTabs">
+      <button class="tab-btn active" data-target="tab-bookings">✈️ 航班＆住宿憑證</button>
+      <button class="tab-btn" data-target="tab-itinerary">🗓️ 逐日小時行程（D1–D5）</button>
+      <button class="tab-btn" data-target="tab-transport">🚆 交通精算＆搭車指南</button>
+      <button class="tab-btn" data-target="tab-food">🦀 美食＆收集圖鑑</button>
+      <button class="tab-btn" data-target="tab-japanese">💬 日文指指通（含忌口卡）</button>
+      <button class="tab-btn" data-target="tab-todo">✅ 出發前檢核＆急難聯絡</button>
+    </nav>
+
+    <!-- SECTION 1: 航班與住宿憑證 -->
+    <section id="tab-bookings" class="section-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✈️ 台灣虎航電子行程憑證（已由 Gmail 確認信核實）</div>
+          <span class="badge-pill badge-green">已開票付款 Approved</span>
+        </div>
+
+        <div class="boarding-grid">
+          <!-- 去程 -->
+          <div class="ticket">
+            <div class="ticket-top">
+              <span>去程 DEPARTURE｜tigersmart</span>
+              <span>2027/01/04（週一）</span>
+            </div>
+            <div class="ticket-body">
+              <div class="route-row">
+                <div>
+                  <div class="airport-code">TPE</div>
+                  <div class="airport-name">桃園國際機場 T1</div>
+                  <div style="font-weight:800; color:var(--primary); margin-top:4px;">08:40 起飛</div>
+                </div>
+                <div class="flight-arrow">
+                  <div>IT724</div>
+                  <div>──────✈──────</div>
+                  <div style="font-size:11.5px; color:var(--muted);">06:10 開櫃 / 07:55 關櫃</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="airport-code">YGJ</div>
+                  <div class="airport-name">米子鬼太郎機場</div>
+                  <div style="font-weight:800; color:var(--primary); margin-top:4px;">12:00 抵達</div>
+                </div>
+              </div>
+              <div class="ticket-meta">
+                <div><div class="meta-label">訂位代號</div><div class="meta-val">詳見私人雲端憑證</div></div>
+                <div><div class="meta-label">託運行李</div><div class="meta-val">20 公斤</div></div>
+                <div><div class="meta-label">預選座位</div><div class="meta-val">14A（靠窗）</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 回程 -->
+          <div class="ticket">
+            <div class="ticket-top return-leg">
+              <span>回程 RETURN｜tigersmart</span>
+              <span>2027/01/08（週五）</span>
+            </div>
+            <div class="ticket-body">
+              <div class="route-row">
+                <div>
+                  <div class="airport-code">YGJ</div>
+                  <div class="airport-name">米子鬼太郎機場</div>
+                  <div style="font-weight:800; color:var(--pine); margin-top:4px;">17:50 起飛</div>
+                </div>
+                <div class="flight-arrow" style="color:var(--pine);">
+                  <div>IT725</div>
+                  <div>──────✈──────</div>
+                  <div style="font-size:11.5px; color:var(--muted);">15:20 開櫃 / 17:05 關櫃</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="airport-code">TPE</div>
+                  <div class="airport-name">桃園國際機場 T1</div>
+                  <div style="font-weight:800; color:var(--pine); margin-top:4px;">20:00 抵達</div>
+                </div>
+              </div>
+              <div class="ticket-meta">
+                <div><div class="meta-label">旅客姓名</div><div class="meta-val">本人實名預訂</div></div>
+                <div><div class="meta-label">託運行李</div><div class="meta-val">20 公斤</div></div>
+                <div><div class="meta-label">預選座位</div><div class="meta-val">14A（靠窗）</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-sand">
+          <strong>💳 機票付款明細（2026/12/05 訂位）：</strong>總計 <strong>TWD 10,162</strong>（信用卡已付清）。含去程票價 $4,299＋稅 $750＋加值 $950；回程票價 $1,799＋稅 $614＋加值 $950；預訂服務費 $800。敏感代號已保護於私人雲端文件。
+        </div>
+
+        <div class="alert alert-red" style="margin-bottom:0;">
+          <strong>⚠️ 台灣虎航嚴格搭機規範：</strong><br>
+          1. <strong>報到關櫃</strong>：起飛前 2.5 小時開櫃，<strong>起飛前 45 分鐘準時關櫃</strong>（去程 07:55、回程 17:05），起飛前 15 分鐘關登機門。<br>
+          2. <strong>手提限額</strong>：1 件手提行李（含輪子手把 ≤ <code>54×38×23cm</code>）＋ 1 件隨身包，<strong>合計 2 件總重 ≤ 10 公斤</strong>（須於櫃檯秤重並貼手提識別標籤）。<br>
+          3. <strong>行動電源</strong>：每人限隨身攜帶 <strong>2 顆 100Wh 以下</strong>行動電源，<strong>航程中全程禁用且不可放上方行李櫃</strong>；機上禁食外食。
+        </div>
+      </div>
+
+      <!-- 住宿憑證 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏨 四晚連住憑證：東橫 INN 米子站前（Toyoko INN Yonago-ekimae）</div>
+          <span class="badge-pill badge-green">線上信用卡已付清 ¥22,816</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <table>
+              <tbody>
+                <tr><th>預訂號碼</th><td><strong>已線上付清（詳見私人雲端憑證）</strong></td></tr>
+                <tr><th>俱樂部會員卡號</th><td><strong>俱樂部會員（請開官方 App）</strong>（出示官方 App 數位會員證享 <strong>15:00 提早入住</strong>）</td></tr>
+                <tr><th>入住 / 退房</th><td>2027/01/04（一）入住 ～ 2027/01/08（五）退房（共 4 宿）</td></tr>
+                <tr><th>房型與早餐</th><td>早鳥 30 天 15% OFF 禁煙單人房｜<strong>免費元氣早餐（06:30 起）</strong></td></tr>
+                <tr><th>實付金額</th><td>會員價 ¥5,704 × 4 晚 ＝ <strong>¥22,816</strong>（含消費稅，已線上付清）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table>
+              <tbody>
+                <tr><th>日文地址</th><td>〒683-0053 鳥取県米子市明治町 100</td></tr>
+                <tr><th>英文地址</th><td>100 Meiji-cho, Yonago city, Tottori 683-0053 Japan</td></tr>
+                <tr><th>電話 / 傳真</th><td>TEL: <code>+81-(0)859-36-1045</code> / FAX: <code>+81-(0)859-36-1046</code></td></tr>
+                <tr><th>位置優勢</th><td>JR 米子站出站步行約 <strong>2 分鐘</strong>；鄰近 AEON 超市與便利商店</td></tr>
+                <tr><th>免費取消期限</th><td><strong>2027/01/03 24:00 前</strong>（1/4 0:00 後取消或未入住收 100%）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="alert alert-blue" style="margin-bottom:0;">
+          <strong>💡 入住實戰提示：</strong>系統登記預計抵達時間為 16:00–17:00；Day 1 中午抵達米子站可先至櫃檯免費寄放行李，晚上從境港回來再領房卡。入住前 30 天內如需變更請直接致電飯店；連住適用東橫 INN 環保住宿（Eco）規範。隨身攜帶 <strong>650ml 保溫瓶</strong>，可於每日早餐與站前 AEON 補給溫熱茶水。
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 逐日小時行程 -->
+    <section id="tab-itinerary" class="section-panel page-break">
+      <div class="alert alert-sand">
+        <strong>❄️ 冬季雙劇本 ＆ 個人行動準則：</strong><br>
+        • <strong>天氣雙劇本</strong>：遇雪賞白雪砂丘與名城雪頂；無雪主打當令松葉蟹、紅喉、堀川暖桌船與神話／柯南深度巡禮。<br>
+        • <strong>裝備與忌口</strong>：日均步行 15,000–25,000 步，必穿<strong>防滑防潑水健走鞋</strong>；個人<strong>忌食豆類與芋頭</strong>（神門通略過紅豆湯圓，改吃抹茶或烤糰子）。
+      </div>
+
+      <div class="day-selector" id="dayPills">
+        <button class="day-pill active" onclick="selectDay(1, this)">Day 1 (1/4 一) 妖怪之境</button>
+        <button class="day-pill" onclick="selectDay(2, this)">Day 2 (1/5 二) 🎂 出雲生日朝聖</button>
+        <button class="day-pill" onclick="selectDay(3, this)">Day 3 (1/6 三) 松江城＆柯南小鎮</button>
+        <button class="day-pill" onclick="selectDay(4, this)">Day 4 (1/7 四) 白兔＆鳥取砂丘</button>
+        <button class="day-pill" onclick="selectDay(5, this)">Day 5 (1/8 五) 米子收尾返台</button>
+      </div>
+
+      <!-- Day 1 -->
+      <div class="card day-content" id="day-1">
+        <div class="card-header">
+          <div class="card-title">Day 1｜1/4（週一）台灣出發 → 米子機場 → 境港水木茂之路</div>
+          <span class="badge-pill badge-sand">單買車票 / IC 卡（不啟用周遊券）</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>🛑 本日紅線停損點：20:30 前</strong> 必須於境港站搭上 JR 境線返抵米子站（JR 境線晚間班距稀疏，若遇強風雪慢行則提前返回米子站商圈）。
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">03:00 – 04:00</div>
+            <div class="tl-title">台中高鐵站周邊 → 統聯客運朝馬站 → 桃園機場 T1</div>
+            <div class="tl-desc">1/3 大夜下班回台中睡飽休息後，凌晨搭短程計程車至統聯朝馬站（車程約 11 分鐘），轉乘 <strong>統聯 1623</strong> 凌晨班次直達桃機 T1（車程約 2 小時，單程約 NT$395）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">06:00 – 08:40</div>
+            <div class="tl-title">桃園機場 T1 報到託運 ＆ 4 樓貴賓室早餐</div>
+            <div class="tl-desc">06:10 虎航開櫃託運與手提行李秤重貼標 → 安檢出關進 T1 管制區 4 樓貴賓室吃早餐休息 → <strong>07:55 關櫃前</strong>確認手續、08:25 前抵登機門 → <strong>08:40 IT724 起飛</strong>（座位 14A）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">12:00 – 13:30</div>
+            <div class="tl-title">米子鬼太郎機場 (YGJ) → 東橫 INN 米子站前寄放行李</div>
+            <div class="tl-desc">12:00 落地通關 → <strong>優先搭乘機場聯絡巴士</strong>（約 25 分鐘直達米子站，估 ¥640）；備案搭 JR 境線（約 29–48 分鐘，¥240）→ 東橫 INN 寄放行李（可順路在米子站先兌換好明日起用的 JR 3 日周遊券）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">13:30 – 14:00</div>
+            <div class="tl-title">午餐：米子站前牛骨拉麵（或至境港開吃）</div>
+            <div class="tl-desc">米子站步行約 5 分鐘 <strong>「肉ごっつぉ（Niku Gottsuo Ramen）米子駅前店」</strong> 享用牛骨拉麵快速補充能量。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">14:00 – 19:30</div>
+            <div class="tl-title">JR 境線鬼太郎列車 → 境港「水木茂之路」＆ 冬季松葉蟹晚餐</div>
+            <div class="tl-desc">
+              • 14:00–15:00 搭 JR 境線彩繪列車抵境港站（約 45–50 分鐘，¥330）。<br>
+              • 15:00–19:30 漫步水木茂之路收集 170+ 座妖怪青銅像與<strong>全套鬼太郎人孔蓋</strong>、參觀<strong>水木茂紀念館</strong>。<br>
+              • <strong>晚餐</strong>：紀念館對面 <strong>「梅崎水產 かにじまん」</strong>（松葉蟹海鮮丼／蒸籠蟹飯）或境港站前 <strong>「元氣亭」</strong>；入夜欣賞<strong>夜間妖怪剪影街燈投影</strong>。
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot stop"></div>
+            <div class="tl-time">19:30 – 20:30</div>
+            <div class="tl-title">境港站 → 米子站 → 東橫 INN 辦理入住</div>
+            <div class="tl-desc">最晚 20:30 前搭 JR 境線返抵米子站（¥330）；若提早回米子晚餐可改選「和食居酒屋 旬門」或「美酒佳肴 Yuraku」。出示 App 會員證入住休息。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="card day-content" id="day-2" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">Day 2｜1/5（週二・🎂 生日當天）出雲大社初詣 → 稻佐之濱 → 宍道湖夕陽 → 萬葉牛燒肉</div>
+          <span class="badge-pill badge-blue">啟用 JR 鳥取・松江 3 日券（Day 1/3）</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>🛑 四層優先序與停損點：</strong>① 出雲大社新年參拜（絕對優先）→ ② 稻佐之濱 → ③ 日御碕（條件式，巴士不順果斷放棄）→ ④ 宍道湖夕陽。<strong>15:30 為出雲地區最終折返停損點！</strong>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">06:30 – 09:00</div>
+            <div class="tl-title">飯店早餐 → JR 特急往出雲市站 → 一畑電車抵出雲大社前站</div>
+            <div class="tl-desc">06:30 東橫 INN 早餐 → 07:00–08:00 搭 <strong>JR 特急（超級松風／八雲號）</strong> 抵出雲市站（約 55 分鐘，周遊券涵蓋；松江～出雲市段賞宍道湖車窗景）→ 轉乘 <strong>一畑電車</strong>（自費約 ¥500，經川跡站轉乘，約 25 分鐘）至「出雲大社前站」。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">09:00 – 12:00</div>
+            <div class="tl-title">出雲大社新年參拜（初詣）＆ 生日結緣祈福</div>
+            <div class="tl-desc">參拜本殿（出雲大社特有禮法：<strong>「二禮、四拍手、一禮」</strong>）與神樂殿巨大注連繩；順路收集<strong>出雲市寶可夢人孔蓋（一對鼠／愛心魚）</strong>。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">12:00 – 13:30</div>
+            <div class="tl-title">神門通午餐：傳統出雲割子蕎麥麵</div>
+            <div class="tl-desc">推薦 <strong>「出雲砂屋」</strong>（十割三色割子蕎麥麵）、<strong>「蕎麥處 田中屋」</strong> 或 <strong>「荒木屋」</strong>。點心<strong>避開紅豆湯圓</strong>，改選抹茶甜點或烤糰子。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">13:30 – 15:30</div>
+            <div class="tl-title">神話海岸「稻佐之濱」（日御碕條件式彈性）</div>
+            <div class="tl-desc">步行 15–20 分鐘至稻佐之濱拍弁天島（若一畑巴士班次剛好銜接才去日御碕燈塔，否則果斷放棄）；<strong>15:30 準時折返</strong>。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot stop"></div>
+            <div class="tl-time">15:30 – 18:30</div>
+            <div class="tl-title">一畑電車賞宍道湖夕陽 → 轉乘至 JR 松江站 → JR 特急回米子</div>
+            <div class="tl-desc">
+              • 15:30–16:30 搭一畑電車往松江（自費約 ¥820），於宍道湖畔賞冬季日落（約 17:10）。<br>
+              • <strong>轉乘注意</strong>：一畑「松江宍道湖溫泉站」距「JR 松江站」約 2.5km，17:30 搭松江市營巴士（約 10–15 分鐘，¥210）或計程車（約 5–7 分鐘，約 ¥1,000–1,300）至 JR 松江站。<br>
+              • 18:00–18:30 搭 JR 特急返回米子站（約 20 分鐘，周遊券涵蓋）。
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">19:00 – 21:00</div>
+            <div class="tl-title">🎂 米子站前生日大餐：鳥取萬葉牛燒肉盛宴</div>
+            <div class="tl-desc">首選步行 4 分鐘 <strong>「燒肉一八 米子站前店」</strong>（生味噌醬萬葉牛、萬葉牛炙燒壽司，記得提前於 Tabelog 預約）或 <strong>「燒肉內臟 Dandan」</strong>；亦可品嚐冬季頂級 <strong>紅喉（のどぐろ）</strong>。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="card day-content" id="day-3" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">Day 3｜1/6（週三）國寶松江城＆堀川暖桌船 → 由良柯南小鎮＆波羅咖啡廳</div>
+          <span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 2/3）</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>🛑 本日策略與停損點：</strong>不進青山剛昌故鄉館（免去來回 2.8km 步行與 17:00 閉館壓力），從容享受柯南大道與波羅咖啡廳。<strong>17:30–18:30 前於由良站搭上回程 JR！</strong>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">08:00 – 12:00</div>
+            <div class="tl-title">米子站 → 松江站 → 國寶松江城 ＆ 堀川暖桌遊覽船</div>
+            <div class="tl-desc">
+              • 08:00–08:30 搭 JR 特急（約 20 分鐘）或普通車（約 30 分鐘）抵松江站 → 轉乘 <strong>Lake Line 循環巴士／市營巴士</strong>（周遊券免費涵蓋）至松江城。<br>
+              • 09:00–12:00 登國寶<strong>松江城天守閣</strong>收<strong>百大名城印章</strong>、體驗冬季限定<strong>「堀川遊覽船（暖桌船，一圈約 50 分鐘）」</strong>、逛鹽見繩手武家屋敷並收集松江市人孔蓋。
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">12:00 – 14:30</div>
+            <div class="tl-title">松江悠閒午餐 → 搭 JR 山陰本線前往由良站（柯南站）</div>
+            <div class="tl-desc">松江午餐（或買松江站鐵路便當）→ 13:00–14:30 搭 JR 前往由良站（依班次搭特急至倉吉轉普通車，或經米子轉普通車，總耗時約 90–120 分鐘，周遊券全額涵蓋）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">14:30 – 17:30</div>
+            <div class="tl-title">由良柯南大道 → 米花商店街 → 波羅咖啡廳下午茶</div>
+            <div class="tl-desc">由良站內觀光案內所拿散步地圖 → 沿柯南大道拍<strong>全套彩色人孔蓋與角色銅像</strong>、過柯南大橋 → 15:00–16:30 於米花商店街 <strong>「波羅咖啡廳（喫茶ポアロ）」</strong> 品嚐安室透特製三明治與下午茶、逛柯南百貨店。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot stop"></div>
+            <div class="tl-time">17:30 – 20:30</div>
+            <div class="tl-title">由良站 → 米子站 → 牛骨關東煮暖心晚餐</div>
+            <div class="tl-desc">17:30–18:30 搭 JR 普通車返抵米子站（約 50–60 分鐘，周遊券涵蓋）→ 晚餐吃站前步行 3 分鐘 <strong>「牛骨關東煮 壱ト弐」</strong> 配地酒，或 AEON 超市採買補給。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="card day-content" id="day-4" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">Day 4｜1/7（週四）白兔神社 → 鳥取砂丘柯南機場 → 鳥取砂丘（全程大眾運輸版）</div>
+          <span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 3/3）</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>🛑 本日重要提醒：</strong>定案<strong>不包計程車、放棄鳥取城跡</strong>，把下午完整留給鳥取砂丘！<strong>1/7（週四）平日觀光周遊巴士「麒麟獅子」停駛</strong>，往返砂丘請至北口 <strong>0 號乘車處搭「路線巴士 39 號」</strong>。
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">07:30 – 08:45</div>
+            <div class="tl-title">米子站 → JR 鳥取站（JR 特急）</div>
+            <div class="tl-desc">早餐後搭 JR 特急（超級松風／超級因幡，約 60–65 分鐘，周遊券涵蓋；沿途海岸段眺望日本海白浪）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">09:00 – 10:30</div>
+            <div class="tl-title">鳥取站北口（日之丸鹿野線）→ 白兔神社 ＆ 白兔海岸</div>
+            <div class="tl-desc">09:00–09:40 搭日之丸「鹿野線」至「白兔神社前」（約 35–40 分鐘，自費約 ¥600–700）→ 09:40–10:30 參拜因幡白兔神話本殿、拍白兔石像參道與日本海海岸鳥居。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">10:30 – 12:15</div>
+            <div class="tl-title">白兔神社 → 鳥取砂丘柯南機場 → 聯絡巴士回 JR 鳥取站</div>
+            <div class="tl-desc">
+              • 10:30–11:00 搭往鳥取站方向「鹿野線」往回坐至「鳥取空港」（約 10–15 分鐘，自費約 ¥300–400）。<br>
+              • 11:00–11:55 逛<strong>鳥取砂丘柯南機場</strong>（米花町大廳造景、柯南與基德大型立牌、<strong>蓋機場限定紀念章</strong>、柯南商店）。<br>
+              • 11:55–12:15 搭鳥取機場聯絡巴士返抵 JR 鳥取站（約 20 分鐘，自費約 ¥470）。
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">12:15 – 13:30</div>
+            <div class="tl-title">午餐：鳥取站共構商場「SHAMINE 鳥取」</div>
+            <div class="tl-desc">室內暖身用餐，推薦步行 1 分鐘 <strong>「豚骨・牛骨拉麵 龍瞳」</strong> 或鳥取和牛咖哩。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">13:30 – 16:25</div>
+            <div class="tl-title">下午重頭戲：鳥取砂丘（北口 0 號乘車處・路線巴士 39 號）</div>
+            <div class="tl-desc">
+              • 13:30–13:55 搭日之丸<strong>「路線巴士 39 號（鳥取砂丘線）」</strong>（約 20–25 分鐘，單程約 ¥380，可刷 IC 卡）。<br>
+              • 13:55–15:50 停留近 2 小時攀登<strong>馬之背</strong>俯瞰日本海、拍攝風紋／白雪沙原，逛砂丘會館吃<strong>二十世紀梨冰淇淋</strong>。<br>
+              • 16:00–16:25 搭 39 號公車返回鳥取站。
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot stop"></div>
+            <div class="tl-time">16:30 – 19:35</div>
+            <div class="tl-title">鳥取站前伴手禮採買 → 晚餐 → JR 特急返抵米子站</div>
+            <div class="tl-desc">採買二十世紀梨銘菓（注意避開豆沙／芋頭內餡）→ 晚餐選 <strong>「山陰海鮮爐端 Kaba」</strong> 或 <strong>「炭火燒 JuJuAn」</strong> → 18:30–19:35 搭 JR 特急回米子站（周遊券涵蓋）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="card day-content" id="day-5" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">Day 5｜1/8（週五）米子城跡＆市區散策 → 最後採買 → 米子機場返台</div>
+          <span class="badge-pill badge-sand">單買車票 / IC 卡</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>🛑 絕對紅線停損點：15:15</strong> 必須離開米子市區前往機場（<strong>若當日遇降雪或道路結冰，務必提前至 14:30 – 14:45 出發！</strong>）。
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">08:30 – 12:30</div>
+            <div class="tl-title">退房寄放行李 → 米子城跡 ＆ 市區人孔蓋巡禮</div>
+            <div class="tl-desc">早餐後退房並將行李寄放東橫 INN → 登<strong>米子城跡</strong>俯瞰中海與大山冬景、收集米子市代表款人孔蓋。<br>❄️ <strong>降雪結冰備案</strong>：若步道結冰立即放棄登頂，改走米子站商圈、米子市美術館或室內商店街。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot food"></div>
+            <div class="tl-time">12:30 – 15:00</div>
+            <div class="tl-title">米子站前午餐（牛骨拉麵）＋ AEON 最後採買 → 領取行李</div>
+            <div class="tl-desc">午餐於 <strong>「肉ごっつぉ 米子駅前店」</strong> 品嚐 Classic 或大山牛乳牛骨拉麵 → 站前 AEON 與車站商店最後採買 → 15:00 前回飯店領行李並整理重量（託運 ≤ 20kg、手提 2 件合計 ≤ 10kg）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot stop"></div>
+            <div class="tl-time">15:15 – 17:50</div>
+            <div class="tl-title">米子站 → 米子鬼太郎機場 → 17:50 IT725 起飛返台</div>
+            <div class="tl-desc">15:15 搭機場聯絡巴士（約 25 分鐘，估 ¥640）或 JR 境線（約 29–40 分鐘，¥240）抵機場 → <strong>17:05 關櫃前</strong>完成報到託運 → 17:50 IT725 起飛（座位 14A）→ 20:00 抵桃機 T1，轉機捷＋高鐵返家。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 交通精算與搭車指南 -->
+    <section id="tab-transport" class="section-panel page-break">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚆 JR 鳥取・松江區域周遊券 3 日券（¥4,000）效益精算</div>
+          <span class="badge-pill badge-green">激省 ¥7,420 ～ ¥10,180</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>使用日</th>
+                <th>搭乘 JR 區間</th>
+                <th>單買自由席估算</th>
+                <th>持 3 日周遊券</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Day 2（1/5）</td><td>米子 → 出雲市（JR 特急）</td><td>¥2,370</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr><td>Day 2（1/5）</td><td>松江 → 米子（JR 特急）</td><td>¥1,270</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr><td>Day 3（1/6）</td><td>米子 → 松江（JR 特急／普通 ＋ 松江周遊巴士）</td><td>¥1,270（普通 ¥510）</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr><td>Day 3（1/6）</td><td>松江 → 由良（經倉吉特急＋普通 ／ 全普通）</td><td>¥2,630（全普通 ¥1,340）</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr><td>Day 3（1/6）</td><td>由良 → 米子（JR 普通）</td><td>約 ¥860</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr><td>Day 4（1/7）</td><td>米子 ↔ 鳥取 來回（JR 特急 × 2 趟）</td><td>¥2,890 × 2 ＝ ¥5,780</td><td><strong style="color:var(--pine);">免費涵蓋</strong></td></tr>
+              <tr style="background:#faf6ed; font-weight:800;">
+                <td>3 日總計</td>
+                <td>光 Day 4 米子↔鳥取來回即回本超值</td>
+                <td>約 ¥11,420 ～ ¥14,180</td>
+                <td style="color:var(--accent);">¥4,000（KKday 約 NT$820）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-blue" style="margin-top:14px; margin-bottom:0;">
+          <strong>💰 日本當地 5 日總交通預算：約 ¥8,800 ～ ¥10,890（約 NT$1,850 ～ 2,300）</strong><br>
+          • JR 鳥取・松江 3 日券：<code>¥4,000</code> ｜ • Day 1 & Day 5 機場巴士／境港 JR：<code>¥1,140–1,940</code><br>
+          • Day 2 一畑電車＋松江巴士（或計程車）：<code>¥1,530–2,620</code> ｜ • Day 4 鳥取日之丸巴士全線：<code>¥2,130–2,330</code>（比包車省約 ¥4,500）
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚌 山陰地方路線巴士「整理券」乘車實戰 ＆ 絕景車窗提示</div>
+        </div>
+        <div class="grid-2">
+          <div class="alert alert-sand" style="margin-bottom:0;">
+            <strong>🎫 現金搭地方公車三步驟（日之丸／一畑巴士）：</strong><br>
+            1. <strong>後門上車抽券</strong>：上車抽取印有號碼的「整理券」。<br>
+            2. <strong>核對車頭螢幕</strong>：下車前按鈴，看螢幕上該號碼對應的日圓車資。<br>
+            3. <strong>前門投幣不找零</strong>：將整理券與剛好零錢投入運賃箱（若只有千元鈔，先用箱旁「両替機」換零錢再投）。
+          </div>
+          <div class="alert alert-green" style="margin-bottom:0;">
+            <strong>🌊 JR 山陰本線車窗風景＆彩繪車提示：</strong><br>
+            • <strong>松江 ↔ 出雲市</strong>：列車沿宍道湖南岸行駛，可飽覽開闊湖景。<br>
+            • <strong>米子 ↔ 倉吉 ↔ 鳥取</strong>：海岸路段可遠眺日本海冬季白浪，並有機會偶遇「名偵探柯南彩繪列車」。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 美食與收集圖鑑 -->
+    <section id="tab-food" class="section-panel page-break">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🦀 山陰必吃美食清單（點擊打勾紀錄）</div>
+          </div>
+          <ul class="check-list" id="foodChecklist">
+            <li class="check-item" data-key="food-1"><input type="checkbox" /><span class="check-text"><strong>冬季松葉蟹丼／蒸籠蟹飯</strong>（Day 1 境港「梅崎水產 かにじまん」或「元氣亭」）</span></li>
+            <li class="check-item" data-key="food-2"><input type="checkbox" /><span class="check-text"><strong>出雲三色割子蕎麥麵</strong>（Day 2 神門通「出雲砂屋」、「田中屋」或「荒木屋」）</span></li>
+            <li class="check-item" data-key="food-3"><input type="checkbox" /><span class="check-text"><strong>鳥取萬葉牛生味噌燒肉＆炙燒壽司</strong>（Day 2 生日大餐「燒肉一八 米子站前店」）</span></li>
+            <li class="check-item" data-key="food-4"><input type="checkbox" /><span class="check-text"><strong>山陰冬季高級魚「紅喉（のどぐろ）」</strong>（米子站前「旬門」、「Yuraku」或鳥取「爐端 Kaba」）</span></li>
+            <li class="check-item" data-key="food-5"><input type="checkbox" /><span class="check-text"><strong>波羅咖啡廳「安室透特製三明治」</strong>（Day 3 由良米花商店街「喫茶ポアロ」）</span></li>
+            <li class="check-item" data-key="food-6"><input type="checkbox" /><span class="check-text"><strong>牛骨高湯關東煮＋山陰地酒</strong>（Day 3 米子站前步行 3 分「牛骨おでん 壱ト弐」）</span></li>
+            <li class="check-item" data-key="food-7"><input type="checkbox" /><span class="check-text"><strong>鳥取牛骨拉麵雙制霸</strong>（米子「肉ごっつぉ 大山牛乳／經典款」＆鳥取站「龍瞳」）</span></li>
+            <li class="check-item" data-key="food-8"><input type="checkbox" /><span class="check-text"><strong>二十世紀梨冰淇淋＆銘菓伴手禮</strong>（Day 4 鳥取砂丘會館＆米子 AEON，避開豆芋餡）</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💮 印章與特色人孔蓋收集圖鑑</div>
+          </div>
+          <ul class="check-list" id="stampChecklist">
+            <li class="check-item" data-key="col-1"><input type="checkbox" /><span class="check-text"><strong>【百大名城印章】國寶松江城</strong>（Day 3 松江城天守閣）</span></li>
+            <li class="check-item" data-key="col-2"><input type="checkbox" /><span class="check-text"><strong>【鬼太郎人孔蓋＆妖怪銅像】</strong>（Day 1 境港水木茂之路全套樣式）</span></li>
+            <li class="check-item" data-key="col-3"><input type="checkbox" /><span class="check-text"><strong>【寶可夢人孔蓋 ポケふた】</strong>（Day 2 出雲市「一對鼠／愛心魚」款）</span></li>
+            <li class="check-item" data-key="col-4"><input type="checkbox" /><span class="check-text"><strong>【名偵探柯南彩色人孔蓋＆銅像】</strong>（Day 3 由良站～柯南大道～柯南大橋全套）</span></li>
+            <li class="check-item" data-key="col-5"><input type="checkbox" /><span class="check-text"><strong>【鳥取砂丘柯南機場限定紀念章】</strong>（Day 4 柯南＆怪盜基德大型立牌與機場章）</span></li>
+            <li class="check-item" data-key="col-6"><input type="checkbox" /><span class="check-text"><strong>【松江市＆米子市特色人孔蓋】</strong>（Day 3 松江城周邊 ＆ Day 5 米子市區散策）</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 日文指指通小卡 -->
+    <section id="tab-japanese" class="section-panel page-break">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💬 隨身日文指指通小卡（大字體設計，可直接出示給日本店員／司機）</div>
+        </div>
+
+        <div class="jp-card diet-card">
+          <span class="jp-tag" style="color:var(--accent);">🚫 餐廳＆甜點店必備：忌食豆類與芋頭避雷卡</span>
+          <div class="jp-main">すみません、豆類（小豆・大豆など）と芋類（里芋・さつまいもなど）が食べられません。これらが入っていないメニューはどれですか？</div>
+          <div class="jp-romaji">Sumimasen, mamerui (azuki, daizu nado) to imorui (satoimo, satsumaimo nado) ga taberaremasen. Korera ga haitte inai menyū wa dore desu ka?</div>
+          <div class="jp-zh">不好意思，我不吃豆類（紅豆、大豆等）與芋類（芋頭、地瓜等）。請問哪一道餐點／點心沒有包含這些食材呢？</div>
+        </div>
+
+        <div class="jp-card">
+          <span class="jp-tag" style="color:var(--primary);">🧳 飯店櫃檯：入住前／退房後寄放行李</span>
+          <div class="jp-main">チェックイン前（チェックアウト後）ですが、荷物を預かっていただけますか？</div>
+          <div class="jp-romaji">Chekku-in mae (Chekku-auto go) desu ga, nimotsu o azukatte itadakemasu ka?</div>
+          <div class="jp-zh">請問在辦理入住前（或退房後），可以幫我寄放行李嗎？</div>
+        </div>
+
+        <div class="jp-card">
+          <span class="jp-tag" style="color:var(--primary);">🚌 Day 4 鳥取站北口：確認白兔神社＆鳥取砂丘公車月台</span>
+          <div class="jp-main">① 白兎神社へ行く日ノ丸バス（鹿野線）の乗り場と次の発車時刻を教えていただけますか？<br>② 鳥取砂丘行きの39番バス乗り場（0番のりば）はどこですか？</div>
+          <div class="jp-romaji">① Hakuto-jinja e iku Hinomaru basu (Shikano-sen) no noriba to tsugi no hassha jikoku o oshiete itadakemasu ka? / ② Tottori sakyū iki no 39-ban basu noriba wa doko desu ka?</div>
+          <div class="jp-zh">① 能告訴我前往白兔神社的日之丸巴士（鹿野線）乘車處與下一班發車時間嗎？ ／ ② 前往鳥取砂丘的 39 號公車（0 號乘車處）在哪裡呢？</div>
+        </div>
+
+        <div class="jp-card" style="margin-bottom:0;">
+          <span class="jp-tag" style="color:var(--pine);">🚕 備用彈性錦囊：若 Day 4 現場想臨時詢問外國人周遊計程車（3 小時 ¥6,000）</span>
+          <div class="jp-main">すみません、訪日外国人向けの周遊タクシー（3時間6,000円）はまだ空いていますか？『鳥取砂丘』『白兎神社』『鳥取砂丘コナン空港』の3か所だけを回って、12:00頃に鳥取駅へ戻りたいです。（砂丘の駐車場代500円は自分で現金で支払います）</div>
+          <div class="jp-romaji">Sumimasen, hōnichi gaikokujin-muke no shūyū takushī (3-jikan 6,000-en) wa mada aite imasu ka? "Tottori sakyū", "Hakuto-jinja", "Tottori sakyū Konan kūkō" no 3-kasho dake o mawatte, 12:00 goro ni Tottori-eki e modoritai desu.</div>
+          <div class="jp-zh">請問針對外國旅客的 3 小時 6,000 日圓周遊計程車還有名額嗎？想只走「鳥取砂丘」「白兔神社」「柯南機場」3 處並於 12:00 左右回鳥取站（砂丘停車費 500 日圓我自付現金）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 出發前檢核與急難聯絡 -->
+    <section id="tab-todo" class="section-panel page-break">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✅ 出發前倒數待辦檢核（依 2026/12/17 Gmail 實測進度更新）</div>
+          <span id="todoProgressText" class="badge-pill badge-blue">完成進度 2 / 9</span>
+        </div>
+        <div class="progress-bar-wrap" style="margin-bottom:16px;">
+          <div id="todoProgressBar" class="progress-bar-fill" style="width:22%;"></div>
+        </div>
+
+        <ul class="check-list" id="todoChecklist">
+          <li class="check-item checked" data-key="todo-flight"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】台灣虎航來回機票開票選位</strong>（IT724/IT725 座位 14A、20kg 託運，TWD 10,162 已付）</span></li>
+          <li class="check-item checked" data-key="todo-hotel"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】東橫 INN 米子站前 4 晚連住預訂＆入會</strong>（¥22,816 已線上付清，確認手機已安裝官方 App 登入會員證）</span></li>
+          <li class="check-item" data-key="todo-roaming"><input type="checkbox" /><span class="check-text"><strong>【最遲 2027/01/03 前】預約中華電信日本原號漫遊 5 日型（NT$588）</strong>：設定 <code>2027/01/04 11:30（台灣時間）</code> 自動開通（連續 120 小時覆蓋至 1/9 11:30）。</span></li>
+          <li class="check-item" data-key="todo-ins"><input type="checkbox" /><span class="check-text"><strong>【待投保】海外旅平險＋旅遊不便險（覆蓋 1/4～1/8 足額 5 天）</strong>：核對 MasterCard刷卡保障，並加保產險不便險（涵蓋暴風雪／JR 停駛與班機延誤）。</span></li>
+          <li class="check-item" data-key="todo-jrpass"><input type="checkbox" /><span class="check-text"><strong>【待購買】JR 鳥取・松江區域周遊券 3 日券（¥4,000）</strong>：購買 KKday eMCO 電子票（約 NT$820），抵米子站兌換 1/5～1/7 使用。</span></li>
+          <li class="check-item" data-key="todo-yakiniku"><input type="checkbox" /><span class="check-text"><strong>【待訂位】1/5（二）19:00 生日晚餐「燒肉一八 米子站前店」</strong>：透過 Tabelog 繁中頁面線上預約。</span></li>
+          <li class="check-item" data-key="todo-vjw"><input type="checkbox" /><span class="check-text"><strong>【待填寫】Visit Japan Web 入境與海關申報</strong>：完成登錄並截圖 QR Code 離線保存。</span></li>
+          <li class="check-item" data-key="todo-timetable"><input type="checkbox" /><span class="check-text"><strong>【出發前一週】核對 2027 年 1 月正式冬季時刻表</strong>：確認米子機場巴士、JR 特急、一畑電車、日之丸「鹿野線／鳥取機場巴士／39 號砂丘線」。</span></li>
+          <li class="check-item" data-key="todo-gear"><input type="checkbox" /><span class="check-text"><strong>【行李打包】冬季防寒防滑裝備＆證件</strong>：護照、日圓零錢與千元鈔、IC 卡、防滑防潑水健走鞋、防風防水外套、650ml 保溫瓶、2 顆 ≤100Wh 行動電源、名城集章冊。</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🆘 日本緊急聯絡與旅外急難救助資訊</div>
+        </div>
+        <div class="grid-2">
+          <table>
+            <tbody>
+              <tr><th>日本報警 / 救護火警</th><td>警察 <code>110</code> ／ 救護車・火警 <code>119</code></td></tr>
+              <tr><th>JNTO 訪日外國人熱線</th><td><code>050-3816-2787</code>（24 小時支援中文醫療與急難諮詢）</td></tr>
+              <tr><th>東橫 INN 米子站前</th><td><code>+81-859-36-1045</code>（明治町 100）</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <tbody>
+              <tr><th>駐大阪辦事處（轄山陰）</th><td>電話：<code>+81-6-6227-8623</code></td></tr>
+              <tr><th>駐大阪急難救助手機</th><td><code>+81-90-8794-4568</code>（僅供緊急危難求助）</td></tr>
+              <tr><th>外交部全球免付費專線</th><td>日本直撥 <code>001-800-0885-0885</code> 或 <code>+886-800-085-095</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.section-panel');
+    let showAllMode = false;
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (showAllMode) toggleShowAll();
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Day switching inside Itinerary tab
+    function selectDay(dayNum, pillEl) {
+      document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+      pillEl.classList.add('active');
+      document.querySelectorAll('.day-content').forEach(c => c.style.display = 'none');
+      document.getElementById('day-' + dayNum).style.display = 'block';
+    }
+
+    // Expand all sections & all days for full-book reading
+    function toggleShowAll() {
+      showAllMode = !showAllMode;
+      const btn = document.getElementById('expandAllBtn');
+      const dayPills = document.getElementById('dayPills');
+      if (showAllMode) {
+        panels.forEach(p => p.classList.add('active'));
+        document.querySelectorAll('.day-content').forEach(c => c.style.display = 'block');
+        dayPills.style.display = 'none';
+        btn.classList.add('btn-active');
+        btn.textContent = '🗂️ 切回分頁模式';
+      } else {
+        panels.forEach((p, idx) => p.classList.toggle('active', idx === 0));
+        tabBtns.forEach((b, idx) => b.classList.toggle('active', idx === 0));
+        document.querySelectorAll('.day-content').forEach((c, idx) => c.style.display = idx === 0 ? 'block' : 'none');
+        document.querySelectorAll('.day-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+        dayPills.style.display = 'flex';
+        btn.classList.remove('btn-active');
+        btn.textContent = '📑 展開全冊閱覽';
+      }
+    }
+
+    // One-click Privacy Masking (呼應企劃書個資遮蔽提醒)
+    function togglePrivacyMask() {
+      const masked = document.body.classList.toggle('masked-active');
+      const btn = document.getElementById('maskToggleBtn');
+      if (masked) {
+        btn.classList.add('btn-active');
+        btn.textContent = '🔓 顯示個資（目前遮蔽中）';
+      } else {
+        btn.classList.remove('btn-active');
+        btn.textContent = '🔒 隱藏個資（分享模式）';
+      }
+    }
+
+    // Persistent Checklists using localStorage
+    function updateTodoProgress() {
+      const items = document.querySelectorAll('#todoChecklist .check-item');
+      const done = document.querySelectorAll('#todoChecklist .check-item.checked').length;
+      const pct = Math.round((done / items.length) * 100);
+      document.getElementById('todoProgressText').textContent = `完成進度 ${done} / ${items.length}`;
+      document.getElementById('todoProgressBar').style.width = pct + '%';
+    }
+
+    document.querySelectorAll('.check-item').forEach(item => {
+      const key = 'yonago2027_' + item.dataset.key;
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      const saved = localStorage.getItem(key);
+      if (saved !== null) {
+        checkbox.checked = saved === '1';
+        item.classList.toggle('checked', checkbox.checked);
+      }
+      item.addEventListener('click', (e) => {
+        if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+        item.classList.toggle('checked', checkbox.checked);
+        localStorage.setItem(key, checkbox.checked ? '1' : '0');
+        updateTodoProgress();
+      });
+    });
+
+    updateTodoProgress();
+  </script>
+</body>
+</html>

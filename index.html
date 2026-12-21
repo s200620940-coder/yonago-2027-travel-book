@@ -119,6 +119,27 @@
     .masked-active .sensitive::after { content: "••••••"; color: #fff; font-size: 11px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
     .progress-bar-wrap { background: #e9e4da; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .progress-bar-fill { background: var(--pine); height: 100%; width: 0%; transition: width 0.25s ease; }
+    .wx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(182px, 1fr)); gap: 12px; margin-top: 10px; }
+    .wx-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fdfcf9; display: flex; flex-direction: column; gap: 6px; }
+    .wx-card.wx-warn { border-color: rgba(184,59,43,0.45); background: #fff9f8; }
+    .wx-day { font-size: 12px; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+    .wx-loc { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .wx-main { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+    .wx-icon { font-size: 28px; line-height: 1; }
+    .wx-temp { font-size: 19px; font-weight: 900; color: var(--ink); }
+    .wx-temp span { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .wx-desc { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .wx-metrics { font-size: 12px; color: #3a403d; display: flex; flex-wrap: wrap; gap: 6px 10px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .wx-flag { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-top: 2px; line-height: 1.4; }
+    .wx-flag-red { background: var(--accent-light); color: var(--accent); }
+    .wx-flag-sand { background: var(--sand-light); color: #7a5216; }
+    .wx-flag-green { background: var(--pine-light); color: var(--pine); }
+    .wx-flag-blue { background: var(--primary-light); color: var(--primary); }
+    .day-wx-mini { display: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--primary-light); color: var(--primary); border: 1px solid rgba(29,78,107,0.2); }
+    .day-wx-mini.show { display: inline-flex; align-items: center; gap: 4px; }
+    .wx-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .wx-link-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fdfcf9; font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--primary); }
+    .wx-link-pill:hover { border-color: var(--primary); background: var(--primary-light); }
     @media print {
       body { background: #fff; font-size: 12px; padding-bottom: 0; }
       .topbar, .nav-tabs, .day-selector, .no-print { display: none !important; }
@@ -137,9 +158,9 @@
       <span>📘 2027 山陰米子旅遊書</span>
       <span class="badge-pill badge-blue">1/4 – 1/8 正式定稿版</span>
       <span class="badge-pill badge-green">A–D 證據分級</span>
+      <span class="badge-pill badge-sand">🔒 公開去個資版</span>
     </div>
     <div class="topbar-actions">
-      <span class="badge-pill badge-green">🛡️ 公開安全版（敏感編號存於私人雲端）</span>
       <button id="expandAllBtn" class="btn" onclick="toggleShowAll()">📑 展開全冊閱覽</button>
       <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
     </div>
@@ -154,7 +175,7 @@
         四晚連住東橫 INN 米子站前・官方列車編號與原文連結全收錄・出發前一週保留堀川暖桌船、波羅咖啡廳與當日天候最後確認。
       </p>
       <div class="hero-grid">
-        <div class="hero-stat"><div class="hero-stat-label">台灣虎航（來回 14A）</div><div class="hero-stat-val">IT724 / IT725（已開票確認）</div></div>
+        <div class="hero-stat"><div class="hero-stat-label">台灣虎航（來回 14A）</div><div class="hero-stat-val">IT724 / IT725（訂位 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>）</div></div>
         <div class="hero-stat"><div class="hero-stat-label">四晚連住基地</div><div class="hero-stat-val">東橫 INN 米子站前（步行 2 分）</div></div>
         <div class="hero-stat"><div class="hero-stat-label">行前整備進度</div><div class="hero-stat-val">JR 3 日券・富邦產險・漫遊已備齊</div></div>
         <div class="hero-stat"><div class="hero-stat-label">資金＆飲食忌口</div><div class="hero-stat-val">¥10萬現金＋Suica｜忌豆類芋頭</div></div>
@@ -163,6 +184,7 @@
 
     <nav class="nav-tabs" id="mainTabs">
       <button class="tab-btn active" data-target="tab-itinerary">🗓️ 逐日定稿行程（D1–D5）</button>
+      <button class="tab-btn" data-target="tab-weather">🌤️ 天氣預估＆降雪警示</button>
       <button class="tab-btn" data-target="tab-bookings">✈️ 機票・住宿・保單憑證</button>
       <button class="tab-btn" data-target="tab-transport">🚆 周遊券對照＆施工避雷</button>
       <button class="tab-btn" data-target="tab-emergency">❄️ 冬季應變＆急難聯絡</button>
@@ -206,7 +228,7 @@
       <div class="card day-content" id="day-1">
         <div class="card-header">
           <div class="card-title">Day 1｜1/4（週一）台灣出發 → 米子機場 → 境港水木茂之路</div>
-          <span class="badge-pill badge-sand">現金／Suica（不啟用周遊券）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-1"></span><span class="badge-pill badge-sand">現金／Suica（不啟用周遊券）</span></div>
         </div>
         <div class="alert alert-red">
           <strong>🛑 本日關鍵防呆：</strong>① 下機前備妥 <code>¥1,000</code> 紙鈔與硬幣（專巴原則現金 ¥640）；② <span class="ev ev-a">A</span><strong>米子站換 JR 券僅受理 <code>06:45–19:30</code></strong>（境港站已停辦），抵米子站寄行李時務必順手換好 1/5–1/7 實體券並<strong>現場免費預劃指定席</strong>；③ 取消水木茂紀念館不趕 16:30 末入！
@@ -229,7 +251,7 @@
       <div class="card day-content" id="day-2" style="display:none;">
         <div class="card-header">
           <div class="card-title">Day 2｜1/5（週二・🎂 生日當天）出雲大社初詣 → 稻佐之濱 → 宍道湖夕陽</div>
-          <span class="badge-pill badge-blue">啟用 JR 鳥取・松江 3 日券（Day 1/3）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-2"></span><span class="badge-pill badge-blue">啟用 JR 鳥取・松江 3 日券（Day 1/3）</span></div>
         </div>
         <div class="alert alert-red">
           <strong>🛑 生日夕陽紅線：</strong><span class="ev ev-b">B</span>稻佐之濱走回出雲大社前站實測 <strong>1.7km / 24 分鐘</strong> → <strong>14:35–14:40（硬底線 14:45）務必離開海灘</strong>，準時搭上 <span class="ev ev-a">A</span><strong>15:20 原車直通一畑電車（105 次，¥900 現金）</strong>，16:26 抵湖畔賞 <strong>17:04 冬季日落</strong>！
@@ -251,7 +273,7 @@
       <div class="card day-content" id="day-3" style="display:none;">
         <div class="card-header">
           <div class="card-title">Day 3｜1/6（週三）國寶松江城＆暖桌船 → 由良柯南小鎮＆波羅咖啡廳</div>
-          <span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 2/3）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-3"></span><span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 2/3）</span></div>
         </div>
         <div class="alert alert-red">
           <strong>🛑 本日硬停損與避雷：</strong>① JR 特急不停由良站，須於米子轉普通車（八雲 16 號須事先免費劃位）；② 錯過 <code>12:50</code>（超過 <strong>13:00</strong> 未離松江）即放棄由良留松江晚餐；③ <span class="ev ev-a">A</span>同街 <code>コナンズキッチン</code> <strong>週三公休</strong>不要排；④ 1/6 白天與傍晚全數正常直達無施工運休。
@@ -275,7 +297,7 @@
       <div class="card day-content" id="day-4" style="display:none;">
         <div class="card-header">
           <div class="card-title">Day 4｜1/7（週四）白兔神社 → 鳥取砂丘［傍晚彈性柯南機場彩蛋］</div>
-          <span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 3/3）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-4"></span><span class="badge-pill badge-blue">JR 鳥取・松江 3 日券（Day 3/3）</span></div>
         </div>
         <div class="alert alert-red">
           <strong>🛑 本日關鍵避雷：</strong>① 週四平日麒麟獅子停駛，砂丘線無 13:30 班次（改搭 <strong>14:10</strong>）；② <strong>砂丘上先決定</strong>：傍晚想搭 17:05 機場巴士彩蛋<strong>必搭 16:20 回鳥取</strong>，想看 17:06 日落則搭 <strong>16:50</strong>（放棄機場）；③ <span class="ev ev-a">A</span><strong>務必避開 20:20（259D）與 21:06（261D）普通車</strong>，該兩班因施工須於倉吉換代行巴士！
@@ -293,7 +315,7 @@
       <div class="card day-content" id="day-5" style="display:none;">
         <div class="card-header">
           <div class="card-title">Day 5｜1/8（週五）玉作湯神社許願石（主線）→ 米子午餐採買 → 平安返台</div>
-          <span class="badge-pill badge-sand">單買車票 / Suica / 現金（周遊券已屆期）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-5"></span><span class="badge-pill badge-sand">單買車票 / Suica / 現金（周遊券已屆期）</span></div>
         </div>
         <div class="alert alert-red">
           <strong>🛑 返台三層安全網與雪天備案：</strong>① 若清晨大雪／JR 誤點，改走米子城跡（黑冰則走室內美術館／商圈）；② <strong>15:10</strong> 提早排 15:35 專巴，<strong>15:20 現場判定</strong>（恐滿席或下雪即改進 0 號月台搭 <strong>15:32 JR 境線 1651D → 16:02 抵米子空港</strong>）；③ <span class="ev ev-a">A</span><strong>17:05 準時關櫃！</strong>
@@ -316,6 +338,69 @@
       </div>
     </section>
 
+    <!-- SECTION 1.5: 天氣預估與降雪警示 -->
+    <section id="tab-weather" class="section-panel page-break">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌤️ 五日即時天氣預報看板（依每日所在地點自動更新）</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="wxStatusBadge" class="badge-pill badge-blue">準備載入預報…</span>
+            <button class="btn no-print" onclick="fetchTripWeather(true)">🔄 重新整理</button>
+          </div>
+        </div>
+        <div class="alert alert-blue" style="margin-bottom:10px;">
+          <strong>📡 自動更新機制說明：</strong>本看板透過免金鑰 Open-Meteo 氣象介面抓取未來 16 天逐日預報，隨著出發日逼近將自動解鎖 <code>1/4–1/8</code> 完整預報並快取於手機；離線或尚未進入預報視窗的日期會自動顯示日本氣象廳 1 月上旬平年值基準。<em>（精準雨雪機率仍以出發前 7 天內日本氣象廳週間預報為最終依據）</em>
+        </div>
+        <div id="wxLiveGrid" class="wx-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚠️ 日本氣象廳官方趨勢與四地 1 月上旬平年值（<span class="ev ev-a">A級</span> 2026/12/22 查核）</div>
+          <span class="badge-pill badge-red">留意跨年殘雪與夜間結冰</span>
+        </div>
+        <div class="alert alert-red">
+          <strong>❄️ 跨年大雪早期天候情報提醒：</strong>日本氣象廳於 <code>2026/12/21</code> 發布山陰地區降雪量早期天候情報，預警自 <strong>2026/12/27 前後起</strong>受強冬季氣壓影響有「10 年一遇等級大雪」風險。雖然 1 個月整體趨勢偏暖（高於平年 70%、降雪偏少 50%），但 1 月上旬仍須防範<strong>跨年殘雪積雪與夜間融雪再結冰（黑冰）</strong>。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>地點</th><th>對應日程</th><th>平均最高溫</th><th>平均最低溫</th><th>1 月上旬降雪與環境特徵（1991–2020 平年值）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>米子（境港）</strong></td><td>Day 1、5</td><td>約 <strong>8.9°C</strong></td><td>約 <strong>1.9°C</strong></td><td>上旬降雪合計約 6.1 cm、平均最深積雪約 10 cm；港區海風偏強</td></tr>
+              <tr><td><strong>出雲</strong></td><td>Day 2</td><td>約 <strong>9.0°C</strong></td><td>約 <strong>1.7°C</strong></td><td>日本海側典型陰雨／濕雪交替；稻佐之濱海邊體感溫度偏低</td></tr>
+              <tr><td><strong>松江（由良）</strong></td><td>Day 2、3</td><td>約 <strong>8.9°C</strong></td><td>約 <strong>1.9°C</strong></td><td>上旬降雪合計約 5.6 cm、平均最深積雪約 7 cm；湖畔傍晚風寒明顯</td></tr>
+              <tr><td><strong>鳥取（砂丘）</strong></td><td>Day 4</td><td>約 <strong>8.6°C</strong></td><td>約 <strong>1.5°C</strong></td><td>四地最易積雪（平均最深積雪約 17 cm、1 月均降雪約 55 cm）；砂丘強風</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">🧥 氣象應變門檻、冬季裝備與官方即時預報直達</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>觸發指標</th><th>現場調整與防護建議</th></tr></thead>
+            <tbody>
+              <tr><td><strong>❄️ 預報降雪 &gt; 0 cm</strong></td><td>留意 JR 延誤與巴士慢行；Day 5 清晨降雪即改走室內備案，返程提早改搭 14:40 或 15:32 JR 境線。</td></tr>
+              <tr><td><strong>🧊 低溫 ≤ 1°C（結冰警戒）</strong></td><td>清晨與入夜慎防黑冰；米子城跡備案取消登城，玉作湯神社與砂丘坡道務必穿防滑防水鞋。</td></tr>
+              <tr><td><strong>💨 強風 ≥ 10 m/s</strong></td><td>砂丘沙雪迎風體感極冷（防風連帽外套、手套、圍巾）；留意 Day 3 堀川遊覽船是否受強風影響停航。</td></tr>
+              <tr><td><strong>🎒 建議冬季穿搭</strong></td><td>洋蔥式（發熱衣＋刷毛／輕羽絨＋防風防水外套）、<strong>防潑水防滑健走鞋</strong>、厚毛襪、毛帽手套、暖暖包、防風折傘。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="wx-links">
+          <a class="wx-link-pill" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=310000" target="_blank">🇯🇵 氣象廳・鳥取縣</a>
+          <a class="wx-link-pill" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=320000" target="_blank">🇯🇵 氣象廳・島根縣</a>
+          <a class="wx-link-pill" href="https://tenki.jp/forecast/7/34/6920/31202/10days.html" target="_blank">🌤️ tenki.jp 米子 2 週</a>
+          <a class="wx-link-pill" href="https://tenki.jp/forecast/7/35/6810/32203/10days.html" target="_blank">🌤️ tenki.jp 出雲 2 週</a>
+          <a class="wx-link-pill" href="https://tenki.jp/forecast/7/35/6810/32201/10days.html" target="_blank">🌤️ tenki.jp 松江 2 週</a>
+          <a class="wx-link-pill" href="https://tenki.jp/forecast/7/34/6910/31201/10days.html" target="_blank">🌤️ tenki.jp 鳥取 2 週</a>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: 航班・住宿・保單・票券憑證 -->
     <section id="tab-bookings" class="section-panel page-break">
       <div class="card">
@@ -330,7 +415,7 @@
                 <div style="text-align:right;"><div class="airport-code">YGJ</div><div class="airport-name">米子鬼太郎機場</div><div style="font-weight:800; color:var(--primary); margin-top:4px;">12:00 抵達</div></div>
               </div>
               <div class="ticket-meta">
-                <div><div class="meta-label">訂位代號</div><div class="meta-val">詳見私人雲端憑證</div></div>
+                <div><div class="meta-label">訂位代號</div><div class="meta-val">已遮蔽</div></div>
                 <div><div class="meta-label">託運行李</div><div class="meta-val">20 公斤</div></div>
                 <div><div class="meta-label">預選座位</div><div class="meta-val">14A（靠窗）</div></div>
               </div>
@@ -345,22 +430,22 @@
                 <div style="text-align:right;"><div class="airport-code">TPE</div><div class="airport-name">桃園機場 T1</div><div style="font-weight:800; color:var(--pine); margin-top:4px;">20:00 抵達</div></div>
               </div>
               <div class="ticket-meta">
-                <div><div class="meta-label">旅客姓名</div><div class="meta-val">本人實名預訂</div></div>
+                <div><div class="meta-label">旅客姓名</div><div class="meta-val">已遮蔽</div></div>
                 <div><div class="meta-label">託運行李</div><div class="meta-val">20 公斤</div></div>
                 <div><div class="meta-label">預選座位</div><div class="meta-val">14A（靠窗）</div></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="alert alert-red" style="margin-bottom:0;"><strong>⚠️ 虎航規定：</strong>起飛前 <strong>45 分鐘關櫃</strong>（07:55 / 17:05），前 15 分鐘關登機門；手提 1 件（≤54×38×23cm）＋隨身 1 件合計 <strong>≤10kg</strong>；行動電源限隨身 <strong>≤2 顆（≤100Wh）</strong>，機上全程禁用且禁放頭頂行李櫃。敏感編號存於私人雲端。</div>
+        <div class="alert alert-red" style="margin-bottom:0;"><strong>⚠️ 虎航規定：</strong>起飛前 <strong>45 分鐘關櫃</strong>（07:55 / 17:05），前 15 分鐘關登機門；手提 1 件（≤54×38×23cm）＋隨身 1 件合計 <strong>≤10kg</strong>；行動電源限隨身 <strong>≤2 顆（≤100Wh）</strong>，機上全程禁用且禁放頭頂行李櫃。刷卡卡號末四碼 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>。</div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <div class="card-header"><div class="card-title">🏨 東橫 INN 米子站前（4 晚已付清）</div><span class="badge-pill badge-green">¥22,816</span></div>
           <table><tbody>
-            <tr><th>預訂號碼</th><td><strong>已線上付清（詳見私人雲端）</strong></td></tr>
-            <tr><th>俱樂部會員</th><td><strong>俱樂部會員（請開官方 App）</strong>（App 享 15:00 入住）</td></tr>
+            <tr><th>預訂號碼</th><td><span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>（<span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>）</td></tr>
+            <tr><th>俱樂部會員</th><td><span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>（App 享 15:00 入住）</td></tr>
             <tr><th>房型早餐</th><td>禁煙單人房｜免費早餐 06:30 起</td></tr>
             <tr><th>地址電話</th><td>〒683-0053 鳥取縣米子市明治町 100<br>TEL: <code>+81-(0)859-36-1045</code>（JR 站步行 2 分）</td></tr>
             <tr><th>免費取消</th><td><strong>2027/01/03 24:00 前</strong>（當日 0:00 後收 100%）</td></tr>
@@ -369,8 +454,8 @@
         <div class="card">
           <div class="card-header"><div class="card-title">🛡️ 保險・JR 券・漫遊・客運（全數已購）</div><span class="badge-pill badge-green">已辦妥</span></div>
           <table><tbody>
-            <tr><th>富邦產險</th><td>1/4–1/8 足額 5 天（NT$1,387）｜客服 <code>0800-009-888</code><br>保單明細存於私人雲端</td></tr>
-            <tr><th>KKday JR 券</th><td>JR 鳥取・松江 3 日券（1/5–1/7，米子站 06:45–19:30 兌換）<br>電子憑證存於私人雲端</td></tr>
+            <tr><th>富邦產險</th><td>1/4–1/8 足額 5 天（NT$1,387）｜客服 <code>0800-009-888</code><br>序號 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>｜檔名 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span></td></tr>
+            <tr><th>KKday JR 券</th><td>JR 鳥取・松江 3 日券（1/5–1/7，米子站 06:45–19:30 兌換）<br>訂單 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span></td></tr>
             <tr><th>中華漫遊</th><td>日本 5 日型 NT$588（120h）<br>效期 <strong>1/4 10:00 ～ 1/9 10:00（台灣時間）</strong></td></tr>
             <tr><th>統聯 1623</th><td>1/4 <strong>03:30</strong> 朝馬站→桃機 T1（⚠️ <strong>實體紙本票須提前領取</strong>）</td></tr>
             <tr><th>資金配置</th><td>日圓現金 <strong>¥100,000</strong> ＋ 手機 Suica <strong>¥10,000</strong> ＋ 信用卡</td></tr>
@@ -426,7 +511,7 @@
         <div class="grid-2">
           <table><tbody>
             <tr><th>日本緊急報案</th><td>警察 <code>110</code> ／ 救護火警 <code>119</code> ／ 海上保安廳 <code>118</code></td></tr>
-            <tr><th>富邦產險客服</th><td><code>0800-009-888</code>（保單存於私人雲端）</td></tr>
+            <tr><th>富邦產險客服</th><td><code>0800-009-888</code>（保單 <span class="badge-pill badge-sand">已遮蔽・詳見私人憑證卡</span>）</td></tr>
             <tr><th>JNTO 中文熱線</th><td><code>050-3816-2787</code>（24h 中文醫療急難）</td></tr>
           </tbody></table>
           <table><tbody>
@@ -588,6 +673,158 @@
       });
     });
     updateTodoProgress();
+
+    // --- 即時天氣預估模組（Open-Meteo 16 天預報 + 離線快取 + 氣象廳平年值保底） ---
+    const TRIP_WX_TARGETS = [
+      { day: 1, date: '2027-01-04', label: '1/4 (一)', loc: '境港・米子', lat: 35.5396, lon: 133.2317, normHi: '8.9', normLo: '1.9', normNote: '上旬均雪 6.1cm・港區風強' },
+      { day: 2, date: '2027-01-05', label: '1/5 (二🎂)', loc: '出雲大社・宍道湖', lat: 35.4019, lon: 132.6854, normHi: '9.0', normLo: '1.7', normNote: '日本海陰雨／濕雪交替' },
+      { day: 3, date: '2027-01-06', label: '1/6 (三)', loc: '松江城・由良', lat: 35.4751, lon: 133.0507, normHi: '8.9', normLo: '1.9', normNote: '上旬均雪 5.6cm・湖畔風寒' },
+      { day: 4, date: '2027-01-07', label: '1/7 (四)', loc: '鳥取砂丘・白兔', lat: 35.5427, lon: 134.2286, normHi: '8.6', normLo: '1.5', normNote: '最易積雪（均最深 17cm）' },
+      { day: 5, date: '2027-01-08', label: '1/8 (五)', loc: '玉造溫泉・米子', lat: 35.4176, lon: 133.0091, normHi: '8.9', normLo: '1.9', normNote: '返台日須防晨雪與黑冰' }
+    ];
+
+    function decodeWmo(code) {
+      if (code === 0) return { icon: '☀️', text: '晴朗' };
+      if (code === 1) return { icon: '🌤️', text: '大致晴朗' };
+      if (code === 2) return { icon: '⛅', text: '局部多雲' };
+      if (code === 3) return { icon: '☁️', text: '陰天' };
+      if (code === 45 || code === 48) return { icon: '🌫️', text: '起霧／凍霧' };
+      if ([51,53,55,56,57].includes(code)) return { icon: '🌦️', text: '毛毛雨' };
+      if ([61,63,65,66,67].includes(code)) return { icon: '🌧️', text: '降雨' };
+      if ([71,73,75,77,85,86].includes(code)) return { icon: '🌨️', text: '降雪／陣雪' };
+      if ([80,81,82].includes(code)) return { icon: '🌦️', text: '短暫陣雨' };
+      if ([95,96,99].includes(code)) return { icon: '⛈️', text: '雷陣雨／強對流' };
+      return { icon: '🌡️', text: '冬季多變' };
+    }
+
+    function renderTripWeather(records, statusText, statusClass) {
+      const grid = document.getElementById('wxLiveGrid');
+      const badge = document.getElementById('wxStatusBadge');
+      if (!grid || !badge) return;
+      badge.className = 'badge-pill ' + statusClass;
+      badge.textContent = statusText;
+      grid.innerHTML = '';
+
+      TRIP_WX_TARGETS.forEach((t, i) => {
+        const rec = records && records[i] ? records[i] : null;
+        const hasLive = rec && rec.max !== null && rec.max !== undefined && rec.min !== null && rec.min !== undefined;
+        const miniEl = document.getElementById('wx-mini-' + t.day);
+
+        let flags = [];
+        let isWarn = false;
+        let cardHtml = '';
+
+        if (hasLive) {
+          const w = decodeWmo(rec.code);
+          const hi = Number(rec.max).toFixed(1);
+          const lo = Number(rec.min).toFixed(1);
+          const pop = rec.pop !== null && rec.pop !== undefined ? Math.round(rec.pop) + '%' : '--';
+          const snow = rec.snow !== null && rec.snow !== undefined ? Number(rec.snow) : 0;
+          const wind = rec.wind !== null && rec.wind !== undefined ? Number(rec.wind) : 0;
+
+          if (snow > 0) { flags.push({ cls: 'wx-flag-red', msg: `❄️ 預報降雪 ${snow.toFixed(1)} cm（留意濕滑與延誤）` }); isWarn = true; }
+          if (Number(rec.min) <= 1) { flags.push({ cls: 'wx-flag-red', msg: '🧊 低溫結冰警戒（≤1°C，慎防黑冰）' }); isWarn = true; }
+          if (wind >= 10) { flags.push({ cls: 'wx-flag-sand', msg: `💨 強風警戒（${wind.toFixed(1)} m/s）` }); isWarn = true; }
+          if (!isWarn && rec.pop >= 60) { flags.push({ cls: 'wx-flag-blue', msg: '☔ 降雨機率高（備防風折傘與防水外套）' }); }
+          if (flags.length === 0) { flags.push({ cls: 'wx-flag-green', msg: '✅ 預報相對穩定（仍請防冬季海風）' }); }
+
+          cardHtml = `
+            <div class="wx-day"><span>Day ${t.day}・${t.label}</span><span class="ev ev-b">即時預報</span></div>
+            <div class="wx-loc">${t.loc}</div>
+            <div class="wx-main">
+              <div class="wx-icon">${w.icon}</div>
+              <div>
+                <div class="wx-temp">${hi}° <span>/ ${lo}°C</span></div>
+                <div class="wx-desc">${w.text}</div>
+              </div>
+            </div>
+            <div class="wx-metrics">
+              <span>☔ 降水 ${pop}</span>
+              <span>❄️ 雪 ${snow.toFixed(1)}cm</span>
+              <span>💨 風 ${wind.toFixed(1)}m/s</span>
+            </div>
+            ${flags.map(f => `<div class="wx-flag ${f.cls}">${f.msg}</div>`).join('')}
+          `;
+          if (miniEl) {
+            miniEl.textContent = `${w.icon} ${hi}°/${lo}°C・降水${pop}` + (snow > 0 ? `・雪${snow.toFixed(1)}cm` : '');
+            miniEl.classList.add('show');
+          }
+        } else {
+          cardHtml = `
+            <div class="wx-day"><span>Day ${t.day}・${t.label}</span><span class="ev ev-a">平年基準</span></div>
+            <div class="wx-loc">${t.loc}</div>
+            <div class="wx-main">
+              <div class="wx-icon">🗓️</div>
+              <div>
+                <div class="wx-temp">${t.normHi}° <span>/ ${t.normLo}°C</span></div>
+                <div class="wx-desc">氣象廳 1 月上旬平年值</div>
+              </div>
+            </div>
+            <div class="wx-metrics"><span>${t.normNote}</span></div>
+            <div class="wx-flag wx-flag-blue">⏳ 進入出發前 14 天視窗後自動解鎖逐日預報</div>
+          `;
+          if (miniEl) {
+            miniEl.textContent = `🗓️ 平年約 ${t.normHi}°/${t.normLo}°C`;
+            miniEl.classList.add('show');
+          }
+        }
+        const div = document.createElement('div');
+        div.className = 'wx-card' + (isWarn ? ' wx-warn' : '');
+        div.innerHTML = cardHtml;
+        grid.appendChild(div);
+      });
+    }
+
+    async function fetchTripWeather(forceRefresh) {
+      const CACHE_KEY = 'yonago2027_wx_cache_v1';
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+
+      if (!forceRefresh && cached && cached.records && (Date.now() - cached.ts < 30 * 60 * 1000)) {
+        renderTripWeather(cached.records, `✅ 已載入預報（${cached.timeLabel}）`, 'badge-green');
+        return;
+      }
+
+      const lats = TRIP_WX_TARGETS.map(t => t.lat).join(',');
+      const lons = TRIP_WX_TARGETS.map(t => t.lon).join(',');
+      const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=16`;
+
+      try {
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const arr = Array.isArray(json) ? json : [json];
+        const records = TRIP_WX_TARGETS.map((t, idx) => {
+          const d = arr[idx] && arr[idx].daily ? arr[idx].daily : null;
+          if (!d || !d.time) return null;
+          const pos = d.time.indexOf(t.date);
+          if (pos === -1) return null;
+          return {
+            code: d.weather_code ? d.weather_code[pos] : null,
+            max: d.temperature_2m_max ? d.temperature_2m_max[pos] : null,
+            min: d.temperature_2m_min ? d.temperature_2m_min[pos] : null,
+            pop: d.precipitation_probability_max ? d.precipitation_probability_max[pos] : null,
+            snow: d.snowfall_sum ? d.snowfall_sum[pos] : null,
+            wind: d.wind_speed_10m_max ? d.wind_speed_10m_max[pos] : null
+          };
+        });
+        const now = new Date();
+        const timeLabel = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const unlockedCount = records.filter(r => r && r.max !== null && r.min !== null).length;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), timeLabel, records })); } catch (e) {}
+        const label = unlockedCount > 0
+          ? `✅ 已即時更新 ${timeLabel}（已解鎖 ${unlockedCount}/5 天）`
+          : `📅 已連線 ${timeLabel}（尚待進入 16 天預報視窗）`;
+        renderTripWeather(records, label, 'badge-green');
+      } catch (err) {
+        if (cached && cached.records) {
+          renderTripWeather(cached.records, `📴 離線快取（${cached.timeLabel}）`, 'badge-sand');
+        } else {
+          renderTripWeather(null, '📴 離線模式・顯示氣象廳平年值', 'badge-sand');
+        }
+      }
+    }
+    fetchTripWeather(false);
   </script>
 </body>
 </html>

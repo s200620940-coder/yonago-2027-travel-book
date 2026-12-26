@@ -146,6 +146,8 @@
       .container { max-width: 100%; padding: 0; }
       .section-panel, .day-content { display: block !important; }
       .hero { background: #1d4e6b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin-bottom: 14px; padding: 20px; }
+      .masked-active .sensitive { background: #2b302d !important; color: transparent !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .masked-active .sensitive::after { content: "••••••"; color: #fff !important; }
       .card { box-shadow: none; break-inside: avoid; margin-bottom: 12px; padding: 14px; }
       .page-break { page-break-before: always; }
     }
@@ -306,7 +308,7 @@
           <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:19 – 09:25</div><div class="tl-title">米子站 → JR 鳥取站（特急 超級松風 4 號）</div><div class="tl-desc"><span class="ev ev-a">A</span>米子 1 番搭 <strong>08:19</strong> <code>超級松風 4 號（2004D）</code> → <strong>09:25 抵鳥取站</strong>（周遊券涵蓋；<a href="https://timetable.jr-odekake.net/station-timetable/3273024002?date=20270107" target="_blank">JR 1/7 表</a>）。</div></div>
           <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">09:55 – 12:36</div><div class="tl-title">日之丸 41 號白兔海岸線 ↔ 白兔神社＆白兔海岸</div><div class="tl-desc"><span class="ev ev-a">A</span>依最新 <a href="https://hinomarubus.co.jp/wp/wp-content/uploads/2026/03/41wd202612.pdf" target="_blank">41wd202612.pdf</a>（12/16 改正，單程 <strong>¥610 現金</strong>）：北口 4 號月台搭 <strong>09:55（41H）→ 10:36 抵「白兎神社前」</strong>（備案 10:45 系統 41 → 11:22 到）→ 參拜白兔本殿＆海岸鳥居（約 80 分）→ 搭 <strong>11:55（41H）→ 12:36 返抵鳥取站</strong>（備案 13:20→13:57）。</div></div>
           <div class="tl-item"><div class="tl-dot food"></div><div class="tl-time">12:36 – 14:00</div><div class="tl-title">午餐：鳥取站共構商場 SHAMINE</div><div class="tl-desc">推薦步行 1 分「<strong>豚骨・牛骨拉麵 龍瞳</strong>」或鳥取和牛咖哩。</div></div>
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">14:10 – 16:50</div><div class="tl-title">鳥取砂丘（北口 0 號月台・39 號砂丘線）</div><div class="tl-desc"><span class="ev ev-a">A</span>搭 <strong>14:10</strong>（備案 14:40，22 分、¥380 可刷 Suica；<a href="https://hinomarubus.co.jp/timetable_route/4185/" target="_blank">39 號官網</a>）→ 14:32 抵砂丘會館（遊客中心 09:00–17:00，1/7 正常開館）。攀登馬之背、吃二十世紀梨冰淇淋。<br>• <strong>二選一</strong>：搭 <strong>16:20</strong>（16:42 到鳥取）可接 17:05 機場巴士彩蛋（17:25–18:00 柯南機場，18:20 回鳥取）；或搭 <strong>16:50</strong>（17:12 到）賞 17:06 砂丘日落。</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">14:10 – 16:50</div><div class="tl-title">鳥取砂丘（北口 0 號月台・39 號砂丘線）</div><div class="tl-desc"><span class="ev ev-a">A</span>搭 <strong>14:10</strong>（備案 14:40，22 分、¥380 可刷 Suica；<a href="https://hinomarubus.co.jp/timetable_route/4185/" target="_blank">39 號官網</a>）→ 14:32 抵砂丘會館（遊客中心 09:00–17:00，1/7 正常開館）。攀登馬之背、吃二十世紀梨冰淇淋。<br>• ☕ <strong>避雨避風點</strong>：<strong>砂之美術館 1/4 起休館</strong>；砂丘會館餐廳僅至 <strong>14:30</strong>，遇雨避風喝熱飲選 <strong>Takahama Cafe</strong>（隈研吾設計，<code>10:00–17:00</code>，LO <code>16:30</code>）。<br>• <strong>二選一</strong>：搭 <strong>16:20</strong>（16:42 到鳥取）可接 17:05 機場巴士彩蛋（17:25–18:00 柯南機場，18:20 回鳥取）；或搭 <strong>16:50</strong>（17:12 到）賞 17:06 砂丘日落。</div></div>
           <div class="tl-item"><div class="tl-dot stop"></div><div class="tl-time">17:44 – 20:50</div><div class="tl-title">鳥取站前晚餐採買 → JR 特急直達返米子</div><div class="tl-desc">買二十世紀梨銘菓（避豆芋餡）、吃「<strong>爐端 Kaba</strong>」或「<strong>炭火燒 JuJuAn</strong>」→ <span class="ev ev-a">A</span>1/7 晚間鐵路直達米子（<a href="https://timetable.jr-odekake.net/station-timetable/3252024001?date=20270107" target="_blank">JR 1/7 表</a>）：17:44（<code>2009D</code>→18:48）、<strong>18:43（<code>2011D</code>→19:47）</strong>、<strong>末班直達普通 19:21（<code>257D</code>→21:48）</strong>、<strong>當日末班特急 20:50（<code>2013D</code>→21:54）</strong>。⚠️ 避開 20:20（259D）以免倉吉換代行巴士！</div></div>
         </div>
       </div>
@@ -318,7 +320,7 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span class="day-wx-mini" id="wx-mini-5"></span><span class="badge-pill badge-sand">單買車票 / Suica / 現金（周遊券已屆期）</span></div>
         </div>
         <div class="alert alert-red">
-          <strong>🛑 返台三層安全網與雪天備案：</strong>① 若清晨大雪／JR 誤點，改走米子城跡（黑冰則走室內美術館／商圈）；② <strong>15:10</strong> 提早排 15:35 專巴，<strong>15:20 現場判定</strong>（恐滿席或下雪即改進 0 號月台搭 <strong>15:32 JR 境線 1651D → 16:02 抵米子空港</strong>）；③ <span class="ev ev-a">A</span><strong>17:05 準時關櫃！</strong>
+          <strong>🛑 返台三層安全網與雪天備案：</strong>① 若清晨大雪／JR 誤點，改走米子城跡（遇黑冰改逛米子站前商店街、AEON 或室內咖啡館休息）；② <strong>15:10</strong> 提早排 15:35 專巴，<strong>15:20 現場判定</strong>（恐滿席或下雪即改進 0 號月台搭 <strong>15:32 JR 境線 1651D → 16:02 抵米子空港</strong>）；③ <span class="ev ev-a">A</span><strong>17:05 準時關櫃！</strong>
         </div>
         <div class="timeline">
           <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08:28 – 09:12</div><div class="tl-title">去程主線：JR 米子站 → 玉造溫泉站 → 玉作湯神社</div><div class="tl-desc">
@@ -508,7 +510,7 @@
               <tr><td><strong>JR 延誤 15–30 分鐘</strong></td><td>順延下一段公車或縮短午餐，優先捨棄低優先度景點（日御碕、傍晚柯南機場）。</td></tr>
               <tr><td><strong>JR 因暴風雪停駛</strong></td><td>於車站窗口確認復駛與代行巴士，勿貿然搭長途計程車；<strong>索取延誤／停駛證明</strong>供富邦不便險理賠。</td></tr>
               <tr><td><strong>1/6 由良錯過 20:37 終電</strong></td><td>持 JR 周遊券至站前搭免費夜間施工代行巴士（由良 <strong>21:53</strong>→米子 23:40，或 22:53→0:45）。</td></tr>
-              <tr><td><strong>大雪、強風或黑冰</strong></td><td>切換室內備案（米子 AEON／米子市美術館、鳥取 SHAMINE）；Day 5 遇大雪或 JR 誤點取消玉造溫泉與登城。</td></tr>
+              <tr><td><strong>大雪、強風或黑冰</strong></td><td>切換室內備案（米子站前商店街／AEON 米子站前店／室內咖啡館、鳥取 SHAMINE）；Day 5 遇大雪或 JR 誤點取消玉造溫泉與登城。</td></tr>
               <tr><td><strong>手機沒電或疲勞</strong></td><td>看「相簿離線截圖 6 件組」＋隨身 ≤100Wh 行動電源；三大站排班區搭短程計程車（預留 ¥5,000–8,000 機動現金）。</td></tr>
             </tbody>
           </table>
@@ -545,6 +547,7 @@
             <li class="check-item" data-key="f-6"><input type="checkbox" /><span class="check-text"><strong>牛骨關東煮＋山陰地酒</strong>（Day 3 米子站前「牛骨おでん 壱ト弐」）</span></li>
             <li class="check-item" data-key="f-7"><input type="checkbox" /><span class="check-text"><strong>鳥取牛骨拉麵雙制霸</strong>（米子「肉ごっつぉ」＆鳥取站「龍瞳」）</span></li>
             <li class="check-item" data-key="f-8"><input type="checkbox" /><span class="check-text"><strong>二十世紀梨冰淇淋＆銘菓</strong>（Day 4 砂丘會館＆米子 AEON，忌豆芋餡）</span></li>
+            <li class="check-item" data-key="f-9"><input type="checkbox" /><span class="check-text"><strong>大山乳業「白玫瑰牛乳／白玫瑰咖啡牛奶」</strong>（山陰超商與米子 AEON 必拿：<code>白バラ牛乳</code>、<code>白バラコーヒー</code>、<code>白バラ泡芙</code>，無豆類芋頭）</span></li>
           </ul>
         </div>
         <div class="card">

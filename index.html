@@ -192,7 +192,7 @@
       <button class="tab-btn" data-target="tab-emergency">❄️ 冬季應變＆急難聯絡</button>
       <button class="tab-btn" data-target="tab-food">🦀 美食・超商超市＆圖鑑</button>
       <button class="tab-btn" data-target="tab-japanese">💬 日文指指通（含忌口卡）</button>
-      <button class="tab-btn" data-target="tab-todo">✅ 出發前最後檢核</button>
+      <button class="tab-btn" data-target="tab-todo">✅ 行前檢核＆打包清單</button>
     </nav>
 
     <!-- SECTION 1: 逐日定稿行程 -->
@@ -655,22 +655,69 @@
       </div>
     </section>
 
-    <!-- SECTION 7: 出發前最後檢核 -->
+    <!-- SECTION 7: 出發前最後檢核與五段式打包清單 -->
     <section id="tab-todo" class="section-panel page-break">
       <div class="card">
-        <div class="card-header"><div class="card-title">✅ 出發前最後檢核清單</div><span id="todoProgressText" class="badge-pill badge-green">完成進度</span></div>
+        <div class="card-header"><div class="card-title">✅ 出發前最後檢核 ＆ 五段式打包清單（點擊打勾自動記憶）</div><span id="todoProgressText" class="badge-pill badge-green">完成進度</span></div>
         <div class="progress-bar-wrap" style="margin-bottom:14px;"><div id="todoProgressBar" class="progress-bar-fill"></div></div>
+
+        <div style="font-weight:800; color:var(--primary); margin:10px 0 6px;">🎫 已購票券＆預約項目</div>
         <ul class="check-list" id="todoChecklist">
           <li class="check-item checked" data-key="v3-flight"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】台灣虎航來回機票</strong>（IT724/IT725 14A、20kg 託運，TWD 10,162）</span></li>
           <li class="check-item checked" data-key="v3-hotel"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】東橫 INN 米子站前 4 晚＆會員卡</strong>（¥22,816 已付，確認 App 登入會員證）</span></li>
           <li class="check-item checked" data-key="v3-roaming"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】中華電信日本漫遊 NT$588</strong>（1/4 10:00 ～ 1/9 10:00 台灣時間）</span></li>
           <li class="check-item checked" data-key="v3-ins"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】富邦產險旅平＋不便險</strong>（足額 5 天 NT$1,387，客服 0800-009-888）</span></li>
           <li class="check-item checked" data-key="v3-jrpass"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】KKday JR 鳥取・松江 3 日券</strong>（1/4 19:30 前於米子站兌換並劃位）</span></li>
-          <li class="check-item checked" data-key="v3-vjw"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】Visit Japan Web 填寫 ＆ 日幣 ¥10萬／Suica ¥1萬備妥</strong></span></li>
-          <li class="check-item" data-key="v3-ubus"><input type="checkbox" /><span class="check-text"><strong>【⚠️ 必辦】出發前至超商／車站領取「統聯 1623 實體紙本票」</strong>（1/4 03:30 朝馬站發車）</span></li>
-          <li class="check-item" data-key="v3-ss"><input type="checkbox" /><span class="check-text"><strong>【⚠️ 必辦】離線相簿截圖 6 件組</strong>（VJW 雙碼、KKday 憑證、虎航、飯店、富邦保單、每日末班車表）</span></li>
+          <li class="check-item checked" data-key="v3-vjw"><input type="checkbox" checked /><span class="check-text"><strong>【已完成】Visit Japan Web 填寫完成</strong></span></li>
+        </ul>
+
+        <div style="font-weight:800; color:var(--accent); margin:14px 0 6px;">一、已備妥 ＆ 待領取（出發前最後確認）</div>
+        <ul class="check-list">
+          <li class="check-item checked" data-key="p1-passport"><input type="checkbox" checked /><span class="check-text"><strong>護照正本</strong>（米子站兌換 JR 周遊券必備）</span></li>
+          <li class="check-item checked" data-key="p1-pb"><input type="checkbox" checked /><span class="check-text"><strong>74Wh 行動電源</strong>（符合虎航 ≤100Wh；務必隨身攜帶、不可託運，機上全程禁用且禁放頭頂行李櫃）</span></li>
+          <li class="check-item checked" data-key="p1-cash"><input type="checkbox" checked /><span class="check-text"><strong>日圓現金</strong>（出發前先拆好 <code>¥1,000</code> 紙鈔與硬幣放隨身錢包，應付專巴 ¥640、一畑 ¥500／¥900、41 號 ¥610 與賽錢）</span></li>
+          <li class="check-item checked" data-key="p1-suica"><input type="checkbox" checked /><span class="check-text"><strong>手機 Suica</strong>（可隨時手機儲值）</span></li>
+          <li class="check-item" data-key="v3-ubus"><input type="checkbox" /><span class="check-text"><strong>【⚠️ 待辦】領取統聯 1623 實體紙本票</strong>（1/4 03:30 朝馬站往桃機 T1）</span></li>
+          <li class="check-item" data-key="p1-adapter"><input type="checkbox" /><span class="check-text"><strong>【⚠️ 待辦】購買並攜帶 3 轉 2 轉接頭</strong>（搭配小米延長線供日本飯店 2 孔插座使用）</span></li>
+          <li class="check-item" data-key="p1-card"><input type="checkbox" /><span class="check-text"><strong>【待辦】實體信用卡備援</strong>（放錢包備用）</span></li>
+          <li class="check-item" data-key="v3-ss"><input type="checkbox" /><span class="check-text"><strong>【⚠️ 待辦】手機「離線相簿 6 件組」截圖</strong>（VJW 雙 QR Code、KKday JR 憑證、虎航確認單、東橫 INN 訂房與 App 會員證、富邦保單、每日末班車表）</span></li>
           <li class="check-item" data-key="v3-check"><input type="checkbox" /><span class="check-text"><strong>【出發前最後確認】</strong>確認堀川暖桌船、波羅咖啡廳當日天候與即時運行資訊（<code>2026/12/27</code> 已完成五日 Google 地圖全段班次與 Day 5 玉造溫泉回米子實測，無停班）</span></li>
-          <li class="check-item" data-key="v3-pack"><input type="checkbox" /><span class="check-text"><strong>【行李打包】</strong>護照、千元鈔零錢、防滑防潑水健走鞋、防風防水外套、650ml 保溫瓶、2 顆 ≤100Wh 行動電源</span></li>
+        </ul>
+
+        <div style="font-weight:800; color:var(--primary); margin:14px 0 6px;">二、隨身登機包（3C 與隨身物）</div>
+        <ul class="check-list">
+          <li class="check-item" data-key="p2-strip"><input type="checkbox" /><span class="check-text"><strong>小米延長線 ＋ 3 轉 2 轉接頭</strong>（僅接手機／行動電源等 3C，吹風機用飯店的即可）</span></li>
+          <li class="check-item" data-key="p2-charger"><input type="checkbox" /><span class="check-text"><strong>小米快充頭 ＋ 充電線</strong>（手機、74Wh 行動電源用）</span></li>
+          <li class="check-item" data-key="p2-sling"><input type="checkbox" /><span class="check-text"><strong>隨身小包／斜背包</strong>（放護照、零錢包、JR 實體券，搭車與參拜拿取順手）</span></li>
+          <li class="check-item" data-key="p2-meds"><input type="checkbox" /><span class="check-text"><strong>隨身常備小物</strong>：個人常備藥、暈車藥（山陰特急搖晃幅度較大）、OK 繃／防磨腳貼、護唇膏</span></li>
+        </ul>
+
+        <div style="font-weight:800; color:var(--primary); margin:14px 0 6px;">三、託運行李・冬季洋蔥式穿搭（五天四夜｜東橫 INN 有投幣洗衣機，抓 3–4 天份即可）</div>
+        <ul class="check-list">
+          <li class="check-item" data-key="p3-coat"><input type="checkbox" /><span class="check-text"><strong>防風防水連帽外套 ×1</strong>（還沒買傘前或 1/5 出雲強風時，連帽最實用）</span></li>
+          <li class="check-item" data-key="p3-mid"><input type="checkbox" /><span class="check-text"><strong>中層保暖衣 ×2</strong>（輕羽絨／刷毛／針織，進出暖氣電車與商場方便穿脫）</span></li>
+          <li class="check-item" data-key="p3-heat"><input type="checkbox" /><span class="check-text"><strong>發熱衣／排汗內層 ×4–5</strong></span></li>
+          <li class="check-item" data-key="p3-pants"><input type="checkbox" /><span class="check-text"><strong>防風或微刷毛深色長褲 ×2</strong>（深色耐髒，砂丘遇小雨或融雪水痕不明顯）</span></li>
+          <li class="check-item" data-key="p3-shoes"><input type="checkbox" /><span class="check-text"><strong>防滑防潑水健走鞋 ×1（直接穿腳上）</strong>（出發前可先噴防水噴霧）</span></li>
+          <li class="check-item" data-key="p3-socks"><input type="checkbox" /><span class="check-text"><strong>厚毛襪／防磨健走襪 ×5–6 雙</strong>（多備 1–2 雙，1/7 砂丘下雨濕腳可立刻替換）</span></li>
+          <li class="check-item" data-key="p3-warm"><input type="checkbox" /><span class="check-text"><strong>毛帽、防風觸控手套、圍巾／脖圍</strong>（1/5 出雲 10.5 m/s 強風與 1/6 松江最冷日必備）</span></li>
+          <li class="check-item" data-key="p3-under"><input type="checkbox" /><span class="check-text"><strong>換洗內衣褲 ×5</strong>（睡衣東橫 INN 大廳可免費拿取，依個人習慣決定是否自帶）</span></li>
+        </ul>
+
+        <div style="font-weight:800; color:var(--primary); margin:14px 0 6px;">四、託運行李・盥洗、集章與實用小物</div>
+        <ul class="check-list">
+          <li class="check-item" data-key="p4-care"><input type="checkbox" /><span class="check-text"><strong>個人慣用盥洗／保養品</strong>（洗面乳、護手霜等，不帶刮鬍泡；液體超過 100ml 放託運；牙刷與刮鬍刀等基本備品東橫 INN 大廳有提供）</span></li>
+          <li class="check-item" data-key="p4-stamp"><input type="checkbox" /><span class="check-text"><strong>集章用品</strong>：御朱印帳（Day 2 出雲大社、Day 5 玉作湯神社）、百大名城印章本（Day 3 松江城，若沒帶現場也可蓋紙）</span></li>
+          <li class="check-item" data-key="p4-ecobag"><input type="checkbox" /><span class="check-text"><strong>折疊購物袋 ×1–2</strong>（米子 AEON 與超商採買用）</span></li>
+          <li class="check-item" data-key="p4-zip"><input type="checkbox" /><span class="check-text"><strong>夾鏈袋數個</strong>（收放濕物、砂丘沾沙小物、票券收據）</span></li>
+          <li class="check-item" data-key="p4-space"><input type="checkbox" /><span class="check-text"><strong>預留 30% 以上行李箱空間</strong>（虎航託運上限 20kg；手提 1 件＋隨身 1 件合計 ≤10kg）</span></li>
+        </ul>
+
+        <div style="font-weight:800; color:var(--pine); margin:14px 0 6px;">五、抵日後當地採買清單（1/4 下午或晚間於站內 7-11／明治町 Lawson／飯店旁 AEON 一次買齊）</div>
+        <ul class="check-list">
+          <li class="check-item" data-key="p5-kairo"><input type="checkbox" /><span class="check-text"><strong>暖暖包（カイロ）</strong>：買「手握式＋貼式」各一包，1/5 出雲強風與 1/6 松江最冷日直接上場</span></li>
+          <li class="check-item" data-key="p5-umb"><input type="checkbox" /><span class="check-text"><strong>抗風折疊傘</strong>：1/5 出雲強風（10.5 m/s）透明長傘易吹翻且無法手提登機，優先買抗風折疊傘，回程直接收進行李箱帶回台</span></li>
+          <li class="check-item" data-key="p5-drink"><input type="checkbox" /><span class="check-text"><strong>超商熱飲（取代保溫瓶）</strong>：日本超商熱飲櫃（ホット飲料）與販賣機隨時有熱麥茶、熱玉米濃湯、熱拿鐵，隨買隨喝兼暖手；臨時需要休足時間或護唇膏亦可順手補齊</span></li>
         </ul>
       </div>
     </section>
@@ -723,8 +770,8 @@
       btn.textContent = masked ? '🔓 顯示個資（遮蔽中）' : '🔒 隱藏個資（分享模式）';
     }
     function updateTodoProgress() {
-      const items = document.querySelectorAll('#todoChecklist .check-item');
-      const done = document.querySelectorAll('#todoChecklist .check-item.checked').length;
+      const items = document.querySelectorAll('#tab-todo .check-item');
+      const done = document.querySelectorAll('#tab-todo .check-item.checked').length;
       document.getElementById('todoProgressText').textContent = `完成進度 ${done} / ${items.length}`;
       document.getElementById('todoProgressBar').style.width = Math.round((done / items.length) * 100) + '%';
     }
